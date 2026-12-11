@@ -378,6 +378,7 @@ body.last10 .ring-glow{opacity:1;}
 }
 .next-btn:hover{background:#fff;transform:translateY(-1px);box-shadow:0 10px 20px -14px rgba(122,70,86,.7);}
 .next-btn svg{width:12px;height:12px;}
+.affirm-acts{display:flex;align-items:center;gap:5px;}
 
 /* ---------- 显化愿望 ---------- */
 .wish-card{
@@ -854,6 +855,61 @@ body.last10 .ring-glow{opacity:1;}
 .badge.pop{animation:badgePop .72s cubic-bezier(.2,.8,.3,1);}
 @keyframes badgeGlow{0%,100%{box-shadow:0 10px 18px -13px rgba(196,116,140,.95);}50%{box-shadow:0 0 0 6px rgba(242,191,205,.34),0 10px 18px -13px rgba(196,116,140,.95);}}
 .badge.on.fresh{animation:badgePop .72s cubic-bezier(.2,.8,.3,1),badgeGlow 2.4s ease-in-out 3;}
+
+/* ===== 今日一签 ===== */
+.draw-card{
+  margin-top:22px;padding:24px 30px 20px;
+  display:flex;flex-direction:column;gap:6px;
+}
+.draw-head{display:flex;align-items:center;justify-content:space-between;gap:14px;}
+.draw-head .cn{font-size:11.5px;letter-spacing:.22em;color:var(--ink-faint);margin-left:10px;}
+.draw-btn{
+  border:none;cursor:pointer;border-radius:999px;padding:9px 20px;
+  background:linear-gradient(140deg,#f5c7d4,#e6a4b7);color:#fff;
+  font-family:var(--sans);font-size:11px;letter-spacing:.24em;
+  box-shadow:0 12px 22px -14px rgba(196,116,140,.95);
+  transition:all .24s ease;
+}
+.draw-btn:hover{transform:translateY(-1px);box-shadow:0 16px 26px -14px rgba(196,116,140,1);}
+.draw-btn:disabled{opacity:.45;cursor:default;transform:none;box-shadow:none;}
+.sign-stage{display:flex;align-items:center;justify-content:center;min-height:116px;padding:6px 0 2px;}
+.sign-empty{
+  margin:0;text-align:center;font-family:var(--serif);font-size:12.5px;
+  line-height:2;letter-spacing:.1em;color:rgba(74,53,64,.42);
+}
+.sign-wrap{display:none;flex-direction:column;align-items:center;gap:9px;text-align:center;}
+.sign-wrap.on{display:flex;animation:signIn .72s cubic-bezier(.2,.8,.3,1);}
+@keyframes signIn{0%{opacity:0;transform:translateY(12px) scale(.94);}100%{opacity:1;transform:translateY(0) scale(1);}}
+.sign-no{font-size:9.5px;letter-spacing:.34em;color:rgba(74,53,64,.36);}
+.sign-line{
+  margin:0;font-family:var(--serif);font-size:19px;line-height:1.75;
+  letter-spacing:.05em;color:#43303a;max-width:560px;
+}
+.sign-hint{
+  margin:0;font-size:11.5px;line-height:1.8;letter-spacing:.07em;
+  color:rgba(74,53,64,.48);max-width:520px;
+}
+.sign-meta{
+  display:flex;align-items:center;gap:9px;margin-top:3px;
+  font-size:9.5px;letter-spacing:.16em;color:rgba(74,53,64,.44);
+}
+.sign-meta i{width:3px;height:3px;border-radius:50%;background:rgba(74,53,64,.16);}
+.sig-color{display:flex;align-items:center;gap:6px;}
+.sig-color em{
+  width:11px;height:11px;border-radius:50%;display:block;
+  box-shadow:0 0 0 3px rgba(255,255,255,.72),0 3px 8px -3px rgba(110,70,82,.5);
+}
+.draw-tip{margin:2px 0 0;text-align:center;font-size:10px;letter-spacing:.16em;color:rgba(74,53,64,.32);}
+
+/* 收藏这一句 */
+.fav-btn{
+  display:inline-flex;align-items:center;gap:5px;border:none;background:transparent;
+  cursor:pointer;padding:4px 6px;border-radius:999px;
+  color:rgba(74,53,64,.4);font-family:var(--sans);font-size:10px;letter-spacing:.14em;
+  transition:all .22s ease;
+}
+.fav-btn:hover{color:var(--rose-deep);background:rgba(196,116,140,.1);}
+.fav-btn svg{width:13px;height:13px;}
 </style>
 </head>
 <body>
@@ -982,10 +1038,16 @@ body.last10 .ring-glow{opacity:1;}
 
       <div class="affirm-foot">
         <span class="tip">轻声念三遍，让它落地</span>
-        <button class="next-btn" id="nextBtn" type="button">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12a9 9 0 0 1 15.3-6.4L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.3 6.4L3 16"/><path d="M3 21v-5h5"/></svg>
-          <span>换一句</span>
-        </button>
+        <div class="affirm-acts">
+          <button class="fav-btn" id="favBtn" type="button" title="把这一句收进我的语库">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 20.3S4.7 15.8 4.7 11.1A4.2 4.2 0 0 1 12 8.4a4.2 4.2 0 0 1 7.3 2.7c0 4.7-7.3 9.2-7.3 9.2Z"/></svg>
+            <span>收进语库</span>
+          </button>
+          <button class="next-btn" id="nextBtn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12a9 9 0 0 1 15.3-6.4L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.3 6.4L3 16"/><path d="M3 21v-5h5"/></svg>
+            <span>换一句</span>
+          </button>
+        </div>
       </div>
     </div>
   </section>
@@ -1014,6 +1076,33 @@ body.last10 .ring-glow{opacity:1;}
       </button>
       <span class="jar-hint">每送出一份，就落一颗星</span>
     </div>
+  </section>
+
+  <!-- ===== 今日一签 ===== -->
+  <section class="card draw-card">
+    <div class="draw-head">
+      <div>
+        <span class="eyebrow">Today&rsquo;s Fortune</span>
+        <span class="cn">今日一签</span>
+      </div>
+      <button class="draw-btn" id="drawBtn" type="button">抽 一 签</button>
+    </div>
+
+    <div class="sign-stage">
+      <p class="sign-empty" id="signEmpty">心里默念一件事，再抽。<br>它只会告诉你一句实话。</p>
+      <div class="sign-wrap" id="signWrap">
+        <span class="sign-no" id="signNo">第 一 签</span>
+        <p class="sign-line" id="signLine"></p>
+        <p class="sign-hint" id="signHint"></p>
+        <div class="sign-meta">
+          <span class="sig-color"><em id="signSwatch"></em><b id="signColorName">雾蓝</b></span>
+          <i></i>
+          <span>今日数字 <b id="signNum">3</b></span>
+        </div>
+      </div>
+    </div>
+
+    <p class="draw-tip" id="drawTip">一天一签 · 抽过就留给明天</p>
   </section>
 </main>
 
@@ -1137,7 +1226,12 @@ var AFFIRMATIONS = {
     { zh:"我不与任何人比较，我有自己的节奏。", en:"I move at my own pace, and that is fine." },
     { zh:"我允许自己被看见，也允许自己被喜欢。", en:"I let myself be seen and loved." },
     { zh:"我的存在本身，就是一件很好的事。", en:"My existence alone is a good thing." },
-    { zh:"我越接纳自己，就越闪闪发光。", en:"The more I accept myself, the more I shine." }
+    { zh:"我越接纳自己，就越闪闪发光。", en:"The more I accept myself, the more I shine." },
+    { zh:"我不完美的地方，也是我这个人。", en:"My imperfections are part of me too." },
+    { zh:"我可以被拒绝，但那不说明我不值得。", en:"Being turned down doesn't make me worth less." },
+    { zh:"我允许自己有今天什么都不想做的时刻。", en:"I allow days when I want to do nothing." },
+    { zh:"我不需要每天都很好，今天这样已经够了。", en:"I don't have to be great every day." },
+    { zh:"我值得被记住，而不只是被需要。", en:"I deserve to be remembered, not just needed." }
   ],
   "丰盛金钱": [
     { zh:"金钱轻松地流向我，我值得丰盛。", en:"Money flows to me with ease." },
@@ -1145,7 +1239,12 @@ var AFFIRMATIONS = {
     { zh:"我花出去的每一分钱，都会以更好的方式回来。", en:"What I give returns better than before." },
     { zh:"我的能力，正在变成我的收入。", en:"My skills are becoming my income." },
     { zh:"我值得拥有比想象中更好的生活。", en:"I deserve better than I imagined." },
-    { zh:"富足是一种状态，我现在就可以进入。", en:"Abundance is a state I enter now." }
+    { zh:"富足是一种状态，我现在就可以进入。", en:"Abundance is a state I enter now." },
+    { zh:"钱不是评判我的尺子，但它愿意靠近我。", en:"Money is not my measure, but it comes to me." },
+    { zh:"我花的每一笔钱，都是在给生活投票。", en:"Every coin I spend is a vote for my life." },
+    { zh:"我允许自己先拥有，再慢慢配得上。", en:"I allow myself to have it first, and grow into it." },
+    { zh:"我不必等有钱了，才值得被善待。", en:"I don't have to be rich to deserve kindness." },
+    { zh:"我可以很会花钱，也可以很会赚钱。", en:"I can spend well and earn well." }
   ],
   "爱与关系": [
     { zh:"我被爱包围，也在学习好好去爱。", en:"I am surrounded by love, and learning to give it." },
@@ -1153,7 +1252,12 @@ var AFFIRMATIONS = {
     { zh:"我先成为自己的偏爱。", en:"I am my own favorite person first." },
     { zh:"爱我的人，会以我能感受到的方式出现。", en:"Love shows up in ways I can feel." },
     { zh:"我坦诚、柔软，也依然坚定。", en:"Open, soft, and still steady." },
-    { zh:"我不必讨好谁，也依然被喜欢。", en:"I don't need to please to be loved." }
+    { zh:"我不必讨好谁，也依然被喜欢。", en:"I don't need to please to be loved." },
+    { zh:"我可以一个人过得很好，也仍然期待谁。", en:"I'm fine alone, and still open to someone." },
+    { zh:"不必抓住谁，愿意留下的人会留下。", en:"Those who want to stay will stay." },
+    { zh:"我说出边界，是在保护这段关系。", en:"My boundaries protect what we have." },
+    { zh:"我想被爱的方式，我可以自己说出口。", en:"I can say how I want to be loved." },
+    { zh:"我先把自己哄好，再谈别的。", en:"I take care of my own heart first." }
   ],
   "平静专注": [
     { zh:"此刻，我只做这一件事。", en:"Right now, only this one thing." },
@@ -1161,7 +1265,12 @@ var AFFIRMATIONS = {
     { zh:"我慢慢来，但我不会停。", en:"Slow, but never stopped." },
     { zh:"我允许自己安静地变强。", en:"I grow quietly, and that counts." },
     { zh:"呼吸稳住了，世界就慢下来了。", en:"When my breath settles, the world slows down." },
-    { zh:"今天的一点点，也是向前的一步。", en:"A little today is still forward." }
+    { zh:"今天的一点点，也是向前的一步。", en:"A little today is still forward." },
+    { zh:"我把手机放远一点，世界就安静一点。", en:"A little distance buys a little quiet." },
+    { zh:"走神了也没关系，回来就好。", en:"Drifting is fine. Coming back is the practice." },
+    { zh:"我不催自己，事情也会一件件做完。", en:"Things get done without rushing." },
+    { zh:"现在这一小段安静，只属于我。", en:"This small quiet belongs to me." },
+    { zh:"我不需要准备好才开始，开始了就准备好了。", en:"Starting is the preparation." }
   ],
   "健康身体": [
     { zh:"我在好好照顾自己，身体会记得。", en:"My body remembers every kindness I give it." },
@@ -1169,7 +1278,12 @@ var AFFIRMATIONS = {
     { zh:"每一次呼吸，都把温柔带进身体。", en:"Every breath brings softness into my body." },
     { zh:"我允许身体慢慢好起来。", en:"I allow my body to heal, at its own pace." },
     { zh:"我吃得下、睡得着，就是很好的事。", en:"Eating well and sleeping well is enough." },
-    { zh:"身体不是我的敌人，是陪我生活的伙伴。", en:"My body is not my enemy; it is my companion." }
+    { zh:"身体不是我的敌人，是陪我生活的伙伴。", en:"My body is not my enemy; it is my companion." },
+    { zh:"我今天做的每一个小动作，身体都会记得。", en:"My body notices every small kindness." },
+    { zh:"喝水、伸展、早点睡，这就是我的自救。", en:"Water, stretch, sleep early — that's rescue." },
+    { zh:"我不苛刻地看着镜子里的自己。", en:"I look at myself kindly in the mirror." },
+    { zh:"肩膀可以松下来了，没有人在审判我。", en:"My shoulders can drop; no one is judging me." },
+    { zh:"身体一直在努力，我想谢谢它。", en:"My body keeps trying. I thank it." }
   ],
   "学业事业": [
     { zh:"我学得进去，也记得住。", en:"I can learn it, and I will remember it." },
@@ -1177,7 +1291,12 @@ var AFFIRMATIONS = {
     { zh:"我的努力，正在变成结果。", en:"My effort is turning into results." },
     { zh:"我不怕慢，只怕停。", en:"Slow is fine; stopping is what I avoid." },
     { zh:"机会会找到已经准备好的我。", en:"Opportunity finds me when I am ready." },
-    { zh:"我值得更好的成绩，也值得更好的将来。", en:"I deserve a better score and a better future." }
+    { zh:"我值得更好的成绩，也值得更好的将来。", en:"I deserve a better score and a better future." },
+    { zh:"我背不下来的东西，可以再多看一遍。", en:"I can look at it once more." },
+    { zh:"不会的不代表我笨，只代表还没学到。", en:"Not knowing means not learned yet." },
+    { zh:"我的努力不一定会立刻有回音，但不会白费。", en:"Effort echoes late, but it does echo." },
+    { zh:"考试只是一天，我的人生有很多天。", en:"An exam is one day; my life is many." },
+    { zh:"我按自己的进度走，也在往前走。", en:"By my own pace, still forward." }
   ],
   "睡前安抚": [
     { zh:"今天已经够好了，可以睡了。", en:"Today was enough. I can rest now." },
@@ -1185,7 +1304,28 @@ var AFFIRMATIONS = {
     { zh:"我允许自己在夜里被温柔抱住。", en:"I let myself be held gently at night." },
     { zh:"明天的事，交给明天的我。", en:"Tomorrow belongs to tomorrow's me." },
     { zh:"睡吧，一切都在慢慢变好。", en:"Sleep now; everything is softly improving." },
-    { zh:"我值得一个安稳的梦。", en:"I deserve a peaceful dream." }
+    { zh:"我值得一个安稳的梦。", en:"I deserve a peaceful dream." },
+    { zh:"今天没做完的事，明天还在。", en:"What's unfinished will still be there." },
+    { zh:"我把手机翻过去，把灯关小，把自己交给床。", en:"Phone away, light low, let the bed take me." },
+    { zh:"夜里不必复盘人生，只需要睡着。", en:"No need to audit my life at night." },
+    { zh:"我允许自己不明原因地累。", en:"I allow tiredness without a reason." },
+    { zh:"晚安，明天醒来再重新喜欢自己。", en:"Good night. I'll like myself again tomorrow." }
+  ],
+  "放过自己": [
+    { zh:"今天垮一点，也不影响我是一个好人。", en:"A bad day doesn't make me a bad person." },
+    { zh:"我可以休息，不用先证明我辛苦过了。", en:"I can rest without proving I'm tired." },
+    { zh:"我不欠任何人一个更好的版本。", en:"I owe no one a better version of me." },
+    { zh:"我可以难过，但不必要求自己马上好起来。", en:"I can be sad without hurrying to heal." },
+    { zh:"内疚是最贵的东西，我今天不买。", en:"Guilt is expensive. I'm not buying today." },
+    { zh:"我对自己说话，也想用给朋友的语气。", en:"I want to talk to myself like a friend." }
+  ],
+  "勇气一点点": [
+    { zh:"我可以先做三分钟，再决定要不要继续。", en:"Three minutes first, then decide." },
+    { zh:"害怕也可以往前走，只是走得慢一点。", en:"Fear can come along, just slower." },
+    { zh:"我不需要马上勇敢，只需要不后退。", en:"I just need to not step back." },
+    { zh:"今天把那条消息发出去，就已经是我了。", en:"Sending that message was already me." },
+    { zh:"第一次做不好，是正常的。", en:"Being bad at it the first time is normal." },
+    { zh:"我可以小声地开始，不用宣布给谁看。", en:"I can begin quietly, no announcement." }
   ]
 };
 var CATS = Object.keys(AFFIRMATIONS);
@@ -1200,6 +1340,32 @@ var WISH_ACKS = [
   "许愿成功，请保持相信 ✿"
 ];
 var WISH_IDLE = "写下来，宇宙会听见它 ✦";
+
+/* 今日一签：一天一签，抽过就不再重抽 */
+function signList(){
+  return [
+  { no:"第 一 签", line:"你等的那个答案，也在路上往你走。", hint:"别催它，催出来的都不是原来那个。", color:"雾蓝", hex:"#a9bfd8", num:3 },
+  { no:"第 二 签", line:"有人喜欢你，只是没说出口。", hint:"你其实已经感觉到过，对吧。", color:"灰粉", hex:"#e2bcc4", num:7 },
+  { no:"第 三 签", line:"今天会有一个很小的好消息。", hint:"如果只是快递到了，也算。", color:"米白", hex:"#efe4d8", num:5 },
+  { no:"第 四 签", line:"你比昨天的自己，稳了一点点。", hint:"不用别人确认，你自己知道。", color:"焦糖", hex:"#c69a76", num:9 },
+  { no:"第 五 签", line:"有件事你已经放下了，只是还没承认。", hint:"放下不需要仪式感。", color:"夜绿", hex:"#7d9a86", num:2 },
+  { no:"第 六 签", line:"今天适合少说一句，多睡半小时。", hint:"少说那句，你会轻松很多。", color:"浅灰", hex:"#cfcac6", num:8 },
+  { no:"第 七 签", line:"你不欠那个人一个解释。", hint:"沉默也是一种答复。", color:"雾白", hex:"#e9e6e2", num:4 },
+  { no:"第 八 签", line:"会有人因为你本来的样子，记住你。", hint:"不是最好的样子，是本来那个。", color:"玫粉", hex:"#dfa6b6", num:1 },
+  { no:"第 九 签", line:"今天别做决定，先让自己吃饱。", hint:"饿着的人做的决定，都不太算数。", color:"墨蓝", hex:"#4f6478", num:6 },
+  { no:"第 十 签", line:"你以为的结束，其实只是缓一缓。", hint:"有些事只是暂停，不是在等你认输。", color:"沙色", hex:"#d9c1a0", num:3 },
+  { no:"第 十一 签", line:"你今年会有一笔意料之外的钱。", hint:"先别反驳，记下来。", color:"灰紫", hex:"#b3a5bd", num:7 },
+  { no:"第 十二 签", line:"有人一直在偷偷看你过得怎么样。", hint:"是谁，你心里有数。", color:"浅杏", hex:"#f0cfb6", num:5 },
+  { no:"第 十三 签", line:"今天的你，值得被自己的话安慰一次。", hint:"把那句对别人说的话，说给自己听。", color:"雾蓝", hex:"#a9bfd8", num:9 },
+  { no:"第 十四 签", line:"你会走到比现在更远的地方，只是还没到年份。", hint:"现在的每一步都在算数。", color:"月白", hex:"#e8eaec", num:2 },
+  { no:"第 十五 签", line:"那件该拒绝的事，今天就可以拒绝。", hint:"难堪大概只会持续三秒。", color:"焦糖", hex:"#c69a76", num:6 },
+  { no:"第 十六 签", line:"有人正在准备一句道歉。", hint:"你不必等，但可以不用再恨。", color:"玫粉", hex:"#dfa6b6", num:8 },
+  { no:"第 十七 签", line:"今天会有一个瞬间，你突然不那么慌了。", hint:"留意那个瞬间，记住它。", color:"夜绿", hex:"#7d9a86", num:4 },
+  { no:"第 十八 签", line:"会好起来的，虽然不一定在今天。", hint:"先过今天。", color:"灰粉", hex:"#e2bcc4", num:1 },
+  { no:"第 十九 签", line:"你想联系的那个念头，先放一晚。", hint:"明天还想，就发。", color:"雾白", hex:"#e9e6e2", num:5 },
+  { no:"第 二十 签", line:"钱会在你不盯着它的时候来。", hint:"数钱，不如数你到底会什么。", color:"墨蓝", hex:"#4f6478", num:7 }
+  ];
+}
 
 var SCAPES = [
   { id:"white", name:"溪流", ico:"≈" },
@@ -2040,6 +2206,12 @@ var Music = (function(){
     resetTimer();
   });
   document.getElementById("nextBtn").addEventListener("click", function(){ nextAffirmation(true); });
+  document.getElementById("favBtn").addEventListener("click", function(){ Audio2.sfx("tap"); favoriteCurrent(); });
+  document.getElementById("drawBtn").addEventListener("click", function(){ Audio2.ensure(); drawSign(); });
+
+  // 今天已经抽过的签，直接摆出来
+  var drawSaved = ls("serein.draw", null);
+  if(drawSaved && drawSaved.date === todayKey() && signList()[drawSaved.idx]) renderSign(drawSaved.idx, true);
   document.getElementById("bgBtn").addEventListener("click", function(e){
     e.stopPropagation();
     Audio2.sfx("tap");
@@ -3158,6 +3330,67 @@ function footNote(){
   }
   requestAnimationFrame(loop);
 })();
+
+/* ================= 今日一签 ================= */
+function renderSign(idx, again){
+  var s = signList()[idx];
+  if(!s) return;
+  document.getElementById("signNo").textContent = s.no;
+  document.getElementById("signLine").textContent = s.line;
+  document.getElementById("signHint").textContent = s.hint;
+  document.getElementById("signColorName").textContent = s.color;
+  document.getElementById("signNum").textContent = s.num;
+  document.getElementById("signSwatch").style.background = s.hex;
+
+  document.getElementById("signEmpty").style.display = "none";
+  var wrap = document.getElementById("signWrap");
+  wrap.classList.remove("on");
+  void wrap.offsetWidth;
+  wrap.classList.add("on");
+
+  document.getElementById("drawBtn").textContent = again ? "已 抽" : "再 看 一 眼";
+  document.getElementById("drawTip").textContent = again
+    ? "今天这支签已经开了 · 明天会换一支"
+    : "今天这支签 · 记住它";
+}
+
+function drawSign(){
+  var d = ls("serein.draw", null);
+  var all = signList();
+  if(d && d.date === todayKey() && typeof d.idx === "number" && all[d.idx]){
+    renderSign(d.idx, true);
+    Audio2.sfx("tap");
+    showToast("今天已经抽过了 · 明天再来一签 ✦");
+    return;
+  }
+  var idx = rand(all.length);
+  if(all.length > 1 && d && d.idx === idx) idx = (idx + 1) % all.length;
+  save("serein.draw", { date: todayKey(), idx: idx, at: Date.now() });
+  renderSign(idx, false);
+  Audio2.sfx("sparkle");
+  spawnHearts(5);
+  showToast("签开出来了 · 信一半，做一半 ✦");
+}
+
+/* 把眼前这一句收进语库 */
+function favoriteCurrent(){
+  var list = poolOf(state.cat);
+  var item = list[state.affIndex] || list[0];
+  if(!item) return;
+  for(var i = 0; i < state.custom.length; i++){
+    if(state.custom[i].zh === item.zh){
+      showToast("这一句已经在你的语库里了 ♡");
+      return;
+    }
+  }
+  state.custom.unshift({ zh: item.zh, en: item.en || "" });
+  save("serein.custom", state.custom);
+  syncCatChips();
+  if(typeof renderLibrary === "function") renderLibrary();
+  Audio2.sfx("sparkle");
+  spawnHearts(4);
+  showToast("已收进你的语库 ♡");
+}
 
 /* ================= 键盘 ================= */
 document.addEventListener("keydown", function(e){
