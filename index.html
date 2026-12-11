@@ -2462,16 +2462,18 @@ function dayShift(n){
   return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
 }
 
-var BADGES = [
-  { id:"first", ico:"✦", nm:"第一颗星", note:"完成第一轮专注" },
-  { id:"three", ico:"☾", nm:"连着三天", note:"连续三天坐下来" },
-  { id:"hour",  ico:"◷", nm:"满一小时", note:"累计专注满 60 分钟" },
-  { id:"ten",   ico:"✿", nm:"十次归位", note:"一共完成 10 轮" },
-  { id:"deep",  ico:"◐", nm:"沉下去",   note:"单轮专注满 45 分钟" },
-  { id:"late",  ico:"♭", nm:"深夜客厅", note:"开着夜间柔光坐完一轮" },
-  { id:"wish",  ico:"✧", nm:"许愿三枚", note:"往心愿罐里送出三句" },
-  { id:"week",  ico:"▦", nm:"七天痕迹", note:"最近的日子里点亮七天" }
-];
+function badgeList(){
+  return [
+    { id:"first", ico:"✦", nm:"第一颗星", note:"完成第一轮专注" },
+    { id:"three", ico:"☾", nm:"连着三天", note:"连续三天坐下来" },
+    { id:"hour",  ico:"◷", nm:"满一小时", note:"累计专注满 60 分钟" },
+    { id:"ten",   ico:"✿", nm:"十次归位", note:"一共完成 10 轮" },
+    { id:"deep",  ico:"◐", nm:"沉下去",   note:"单轮专注满 45 分钟" },
+    { id:"late",  ico:"♭", nm:"深夜客厅", note:"开着夜间柔光坐完一轮" },
+    { id:"wish",  ico:"✧", nm:"许愿三枚", note:"往心愿罐里送出三句" },
+    { id:"week",  ico:"▦", nm:"七天痕迹", note:"最近的日子里点亮七天" }
+  ];
+}
 
 function badgeGot(){
   var g = ls("serein.badges", null);
@@ -2517,7 +2519,7 @@ function noteSession(min){
 
   var got = badgeGot();
   var fresh = [];
-  BADGES.forEach(function(b){
+  badgeList().forEach(function(b){
     if(!got[b.id] && badgePass(b.id, w, w.lastMin)){
       got[b.id] = Date.now();
       fresh.push(b);
@@ -2535,7 +2537,7 @@ function renderBadges(freshList){
   var w = winState();
   var freshIds = (freshList || []).map(function(b){ return b.id; });
   box.innerHTML = "";
-  BADGES.forEach(function(b){
+  badgeList().forEach(function(b){
     var on = !!got[b.id];
     var el = document.createElement("div");
     el.className = "badge" + (on ? " on" : "") + (freshIds.indexOf(b.id) >= 0 ? " fresh" : "");
@@ -2557,8 +2559,9 @@ function renderBadges(freshList){
   if(document.getElementById("bHours")) document.getElementById("bHours").textContent = (w.minutes / 60).toFixed(1);
 
   var next = null;
-  for(var i = 0; i < BADGES.length; i++){
-    if(!got[BADGES[i].id]){ next = BADGES[i]; break; }
+  var all = badgeList();
+  for(var i = 0; i < all.length; i++){
+    if(!got[all[i].id]){ next = all[i]; break; }
   }
   var tip = document.getElementById("badgeNext");
   if(tip){
