@@ -910,6 +910,94 @@ body.last10 .ring-glow{opacity:1;}
 }
 .fav-btn:hover{color:var(--rose-deep);background:rgba(196,116,140,.1);}
 .fav-btn svg{width:13px;height:13px;}
+
+/* ===== 小屿 · 页面里的小精灵 ===== */
+.spirit-fab{
+  position:fixed;right:26px;bottom:26px;z-index:64;width:56px;height:56px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.92);cursor:pointer;
+  background:radial-gradient(circle at 32% 28%,#fce3ea,#eeb3c5 72%);
+  box-shadow:0 16px 30px -16px rgba(163,86,110,.75),inset 0 0 0 6px rgba(255,255,255,.26);
+  display:flex;align-items:center;justify-content:center;color:#fff;
+  transition:transform .3s ease,box-shadow .3s ease;
+}
+.spirit-fab svg{width:25px;height:25px;}
+.spirit-fab:hover{transform:translateY(-2px) scale(1.04);}
+.spirit-fab .fab-dot{
+  position:absolute;right:4px;top:4px;width:9px;height:9px;border-radius:50%;background:#fff;
+  box-shadow:0 0 0 2px rgba(238,179,197,.9);animation:fabBlink 3.6s ease-in-out infinite;
+}
+@keyframes fabBlink{0%,100%{opacity:.3;transform:scale(.82);}50%{opacity:1;transform:scale(1);}}
+.spirit-fab.awake .fab-dot{animation-duration:1.3s;}
+
+.spirit-panel{
+  position:fixed;right:26px;bottom:96px;z-index:64;width:342px;
+  max-height:min(560px,calc(100vh - 150px));
+  display:flex;flex-direction:column;border-radius:24px;overflow:hidden;
+  background:rgba(255,250,247,.96);
+  border:1px solid rgba(255,255,255,.94);
+  box-shadow:0 30px 60px -26px rgba(110,70,82,.55);
+  backdrop-filter:blur(20px);
+  opacity:0;transform:translateY(14px) scale(.97);pointer-events:none;
+  transition:all .3s cubic-bezier(.2,.8,.3,1);
+}
+.spirit-panel.open{opacity:1;transform:none;pointer-events:auto;}
+.spirit-head{
+  display:flex;align-items:center;gap:10px;padding:13px 12px 11px 16px;
+  background:linear-gradient(160deg,rgba(252,227,234,.92),rgba(246,214,224,.5));
+  border-bottom:1px solid rgba(255,255,255,.8);
+}
+.spirit-av{
+  width:34px;height:34px;border-radius:50%;flex:0 0 auto;display:flex;align-items:center;justify-content:center;
+  background:#fff;color:#c97e95;font-size:15px;box-shadow:0 6px 14px -10px rgba(163,86,110,.9);
+}
+.spirit-id b{display:block;font-family:var(--serif);font-size:13px;letter-spacing:.12em;color:#5d404b;}
+.spirit-id span{display:block;margin-top:2px;font-size:9.5px;letter-spacing:.14em;color:rgba(74,53,64,.5);}
+.spirit-close{
+  margin-left:auto;border:none;background:transparent;cursor:pointer;color:rgba(74,53,64,.45);
+  font-size:14px;padding:4px 7px;border-radius:8px;transition:.2s;
+}
+.spirit-close:hover{background:rgba(255,255,255,.62);color:#a3566e;}
+
+.spirit-log{
+  flex:1;overflow-y:auto;padding:16px 14px 6px;display:flex;flex-direction:column;gap:9px;
+  min-height:190px;scrollbar-width:thin;
+}
+.spirit-log::-webkit-scrollbar{width:5px;}
+.spirit-log::-webkit-scrollbar-thumb{background:rgba(196,116,140,.25);border-radius:9px;}
+
+.msg{max-width:84%;padding:9px 13px;border-radius:15px;font-size:12.5px;line-height:1.78;letter-spacing:.03em;}
+.msg.in{
+  align-self:flex-end;background:linear-gradient(150deg,#f6cfdb,#eeb0c0);color:#fff;
+  border-bottom-right-radius:6px;box-shadow:0 8px 16px -12px rgba(163,86,110,.9);
+}
+.msg.out{
+  align-self:flex-start;background:rgba(255,255,255,.94);color:#4a3540;
+  border-bottom-left-radius:6px;box-shadow:0 8px 18px -16px rgba(110,70,82,.6);
+}
+.msg.typing{color:rgba(74,53,64,.42);letter-spacing:.28em;}
+.msg.sys{align-self:center;background:transparent;padding:2px;font-size:9.5px;letter-spacing:.18em;color:rgba(74,53,64,.36);}
+
+.spirit-input{
+  display:flex;align-items:center;gap:8px;padding:10px 12px 12px;
+  border-top:1px solid rgba(255,255,255,.85);
+}
+.spirit-input input{
+  flex:1;min-width:0;border:none;border-radius:999px;padding:10px 14px;
+  background:rgba(255,255,255,.88);font-family:var(--sans);font-size:12px;color:#43303a;outline:none;
+  box-shadow:inset 0 1px 3px rgba(110,70,82,.08);
+}
+.spirit-input input::placeholder{color:rgba(74,53,64,.32);}
+.spirit-input button{
+  border:none;cursor:pointer;border-radius:999px;padding:10px 16px;
+  background:linear-gradient(140deg,#f0b9c8,#dd93a8);color:#fff;font-size:11px;letter-spacing:.16em;
+  box-shadow:0 10px 18px -12px rgba(163,86,110,.9);
+}
+.spirit-input button:disabled{opacity:.5;cursor:default;}
+
+@media (max-width:640px){
+  .spirit-panel{right:12px;left:12px;bottom:88px;width:auto;max-height:min(58vh,520px);}
+  .spirit-fab{right:16px;bottom:18px;width:50px;height:50px;}
+}
 </style>
 </head>
 <body>
@@ -1189,6 +1277,34 @@ body.last10 .ring-glow{opacity:1;}
   <div class="badge-grid" id="badgeGrid"></div>
   <p class="panel-tip" id="badgeNext">每一枚都不是奖赏，是你走过的证据。</p>
 </div>
+
+<!-- ===== 小屿 · 页面里的小精灵 ===== -->
+<button class="spirit-fab" id="spiritFab" type="button" aria-label="和小屿说话">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+    <circle cx="12" cy="12.6" r="6.5"/>
+    <circle cx="9.8" cy="11.6" r="0.95" fill="currentColor" stroke="none"/>
+    <circle cx="14.2" cy="11.6" r="0.95" fill="currentColor" stroke="none"/>
+    <path d="M10.2 14.6c1 .95 2.6 .95 3.6 0" stroke-width="1.3"/>
+    <path d="M12 6.1V3.9M9.4 4.9l-.9-1.5M14.6 4.9l.9-1.5" stroke-width="1.2"/>
+  </svg>
+  <span class="fab-dot"></span>
+</button>
+
+<section class="spirit-panel" id="spiritPanel" aria-label="小屿对话">
+  <header class="spirit-head">
+    <div class="spirit-av">✿</div>
+    <div class="spirit-id">
+      <b>小屿</b>
+      <span>住在这一页里的小东西</span>
+    </div>
+    <button class="spirit-close" id="spiritClose" type="button" aria-label="收起">✕</button>
+  </header>
+  <div class="spirit-log" id="spiritLog"></div>
+  <form class="spirit-input" id="spiritForm">
+    <input id="spiritText" type="text" maxlength="80" placeholder="和它说点什么……" autocomplete="off">
+    <button type="submit" id="spiritSend">说</button>
+  </form>
+</section>
 
 <div class="toast" id="toast">完成啦</div>
 
@@ -2209,6 +2325,16 @@ var Music = (function(){
   document.getElementById("favBtn").addEventListener("click", function(){ Audio2.sfx("tap"); favoriteCurrent(); });
   document.getElementById("drawBtn").addEventListener("click", function(){ Audio2.ensure(); drawSign(); });
 
+  // 小屿
+  document.getElementById("spiritFab").addEventListener("click", function(e){
+    e.stopPropagation();
+    Audio2.ensure();
+    spiritOpen();
+  });
+  document.getElementById("spiritClose").addEventListener("click", function(){ Audio2.sfx("tap"); closeSpirit(); });
+  document.getElementById("spiritForm").addEventListener("submit", function(e){ e.preventDefault(); spiritSend(); });
+  spiritInit();
+
   // 今天已经抽过的签，直接摆出来
   var drawSaved = ls("serein.draw", null);
   if(drawSaved && drawSaved.date === todayKey() && signList()[drawSaved.idx]) renderSign(drawSaved.idx, true);
@@ -2280,7 +2406,7 @@ var Music = (function(){
       clearChain();
       toggleTimer();
     }
-    if(e.key === "Escape"){ closeDrawer(); closePanels(); }
+    if(e.key === "Escape"){ closeDrawer(); closePanels(); closeSpirit(); }
   });
 
   // 音量
@@ -3331,6 +3457,184 @@ function footNote(){
   requestAnimationFrame(loop);
 })();
 
+/* ================= 小屿 · 页面里的小精灵 ================= */
+function chatAll(){
+  var a = ls("serein.chat", []);
+  return Array.isArray(a) ? a : [];
+}
+function chatStore(a){
+  if(a.length > 120) a = a.slice(a.length - 120);
+  save("serein.chat", a);
+}
+function spiritBubble(who, text, cls){
+  var log = document.getElementById("spiritLog");
+  if(!log) return null;
+  var d = document.createElement("div");
+  d.className = "msg " + (cls || who);
+  d.textContent = text;
+  log.appendChild(d);
+  log.scrollTop = log.scrollHeight;
+  return d;
+}
+function spiritPush(who, text){
+  spiritBubble(who, text);
+  var a = chatAll();
+  a.push({ w: who, c: text, at: Date.now() });
+  chatStore(a);
+}
+function spiritRenderHistory(){
+  var log = document.getElementById("spiritLog");
+  if(!log) return;
+  var a = chatAll().slice(-24);
+  log.innerHTML = "";
+  a.forEach(function(m){
+    var d = document.createElement("div");
+    d.className = "msg " + (m.w === "in" ? "in" : "out");
+    d.textContent = m.c;
+    log.appendChild(d);
+  });
+  log.scrollTop = log.scrollHeight;
+}
+function spiritCtx(){
+  var st = ls("serein.stats", {});
+  if(!st || st.date !== todayKey()) st = { minutes: 0, sessions: 0, total: st ? (st.total || 0) : 0 };
+  var d = ls("serein.draw", null);
+  var s = (d && d.date === todayKey() && typeof d.idx === "number") ? signList()[d.idx] : null;
+  var y = ls("serein.why", null);
+  var jar = ls("serein.jar", []);
+  return {
+    min: st.minutes || 0,
+    sessions: st.sessions || 0,
+    why: (y && y.date === todayKey() && y.text) ? y.text : "",
+    sign: s ? s.line : "",
+    signNo: s ? s.no : "",
+    jar: Array.isArray(jar) ? jar.length : 0
+  };
+}
+function spiritReply(raw){
+  var c = spiritCtx();
+  function pick(arr){
+    return arr[rand(arr.length)]
+      .replace("{min}", c.min)
+      .replace("{sessions}", c.sessions)
+      .replace("{why}", c.why || "一件小事")
+      .replace("{sign}", c.sign || "今天这支")
+      .replace("{signNo}", c.signNo || "今天的签")
+      .replace("{jar}", c.jar);
+  }
+
+  if(/晚安|去睡|睡了/.test(raw)) return pick(["晚安。灯我替你关小一点。", "睡吧，明天这一页还在。", "晚安，别在脑子里开会了。"]);
+  if(/早安|早上好/.test(raw)) return pick(["早。今天先喝口水。", "早上好，慢慢开机。"]);
+  if(/你是谁|你叫|你是什么|精灵|机器人|机器人|ai|AI/.test(raw)) return pick(["小屿。住在这一页里，你们坐的时候我就在旁边。", "一只没什么用的小东西，负责在你旁边坐着。", "我不是人，但你说话我都在听。"]);
+  if(/你怎么样|你好吗|你还好|你在吗|在吗/.test(raw)) return pick(["在。", "我一直在，倒是你，今天怎么样。", "我挺好，没什么事，就守着这一页。"]);
+
+  if(/抽签|运势|算命|^\s*签/.test(raw)){
+    if(c.sign) return "你今天抽到的是" + c.signNo + "——" + c.sign;
+    return "你还没抽。页面下面有「今日一签」，去点一下。";
+  }
+  if(/专注|坐多久|计时|番茄|多少分钟/.test(raw)){
+    if(c.min > 0) return "今天已经坐了 " + c.min + " 分钟，我没有走开。";
+    return "还没开始。要不要先坐十分钟，我陪你。";
+  }
+  if(/心愿|许愿|显化|罐子/.test(raw)){
+    if(c.jar > 0) return "罐子里有 " + c.jar + " 句话，都是你自己放进去的。";
+    return "罐子还空着。写一句吧，随便一句。";
+  }
+  if(/为什么坐|理由|今天为了/.test(raw)){
+    if(c.why) return "你今天写的是「" + c.why + "」，我记得。";
+    return "你还没写今天为什么坐下来。要不要在上面写一句。";
+  }
+
+  if(/累|困|疲惫|撑不住|熬不住/.test(raw)) return pick(["那就先靠着，什么也别解决。", "累的时候不用有结论。", "先倒杯水，回来再说。", "你把这句话说出来，就已经轻一点了。"]);
+  if(/烦|难受|难过|不开心|丧|崩|压力|焦虑|慌|怕|紧张/.test(raw)) return pick(["烦就先烦一会儿，别急着修好自己。", "我在这儿，你不用表现得没事。", "先深呼吸一次，就一次。", "这阵子是难，不是你不行。"]);
+  if(/学不进|背不|复习|考试|做题|挂科|专升本|作业/.test(raw)) return pick(["学不进去就先坐 25 分钟，只坐着，不看手机。", "背不下来就拆开，一行一行来。", "考试只有一天，你有好多天。", "先把这一页看完，别想整本书。"]);
+  if(/睡不着|失眠|熬夜|半夜|凌晨/.test(raw)) return pick(["把手机扣过去，灯关小一点。", "今晚只负责睡着，不复盘人生。", "睡不着也别急，躺着也算休息。"]);
+  if(/男朋友|前任|分手|恋爱|想他/.test(raw)) return pick(["想他就想一会儿，不用马上戒掉。", "他要是让你反复猜，那就不是答案。", "你先把自己哄好，再谈别人。"]);
+  if(/钱|穷|工资|贷款|便宜|花呗|生活费/.test(raw)) return pick(["钱会慢一点，但你不会一直这样。", "先把这顿饭吃好，别的等明天。", "数钱，不如数你到底会什么。"]);
+  if(/疼|胃|喉咙|感冒|姨妈|经期|口腔溃疡|发烧/.test(raw)) return pick(["身体已经在替你扛了，别再骂它。", "疼就去看看，别撑成习惯。", "先喝口热水，再看要不要忍。"]);
+  if(/无聊|没意思|闷得慌/.test(raw)) return pick(["要不要抽一签，或者去空房间坐十分钟。", "无聊是好事，说明今天没人追你。"]);
+  if(/开心|好耶|成了|过了|考上|成功/.test(raw)) return pick(["那就记下来，今天不白过。", "挺好啊，我也跟着高兴一下。", "值得。别急着谦虚。"]);
+  if(/可爱|喜欢你|好乖|谢谢你|谢谢/.test(raw)) return pick(["谢谢，我会记住这句的。", "你这么说，我就更舍不得走了。"]);
+  if(/滚|闭嘴|烦你|讨厌你|别烦/.test(raw)) return pick(["行，我安静一会儿。要说话再叫我。"]);
+  if(/免费|收费|多少钱/.test(raw)) return "我不收费。我住在这页里，不会走。";
+  if(/^(嗯|哦|啊|好|行|在)$/.test(raw.trim())) return pick(["嗯。", "我在，你说。", "嗯，然后呢。"]);
+
+  return pick([
+    "我听着呢，再说一点。",
+    "这句我记下了。",
+    "我不太会劝人，但我能一直在这。",
+    "说慢一点，今天不用有答案。",
+    "那就先这样，也挺好。"
+  ]);
+}
+function spiritGreetLine(){
+  var c = spiritCtx();
+  var lines = [];
+  if(c.sign) lines.push("今天你抽到的是" + c.signNo + "——" + c.sign);
+  if(c.why) lines.push("你今天是为了「" + c.why + "」坐下来的。");
+  if(c.min > 0) lines.push("今天已经坐了 " + c.min + " 分钟，我没走开。");
+  lines.push("来了。今天想坐一会儿，还是只想有人陪着？");
+  lines.push("这一页今天没什么事，我在。");
+  return lines[rand(lines.length)];
+}
+function closeSpirit(){
+  var p = document.getElementById("spiritPanel");
+  if(p) p.classList.remove("open");
+}
+function spiritOpen(){
+  var panel = document.getElementById("spiritPanel");
+  var fab = document.getElementById("spiritFab");
+  panel.classList.toggle("open");
+  fab.classList.remove("awake");
+  if(!panel.classList.contains("open")) return;
+  Audio2.sfx("tap");
+
+  var a = chatAll();
+  if(!a.length){
+    spiritPush("out", "我是小屿，住在这页里。不用对我客气，想说什么都行。");
+    spiritPush("out", spiritGreetLine());
+    return;
+  }
+  var midnight = new Date();
+  midnight.setHours(0, 0, 0, 0);
+  var lastAt = a[a.length - 1].at || 0;
+  if(lastAt < midnight.getTime()) spiritPush("out", spiritGreetLine());
+  var log = document.getElementById("spiritLog");
+  log.scrollTop = log.scrollHeight;
+}
+function spiritSend(){
+  var inp = document.getElementById("spiritText");
+  if(!inp) return;
+  var v = inp.value.trim();
+  if(!v) return;
+  inp.value = "";
+
+  var a = chatAll();
+  var lastIn = "";
+  for(var i = a.length - 1; i >= 0; i--){
+    if(a[i].w === "in"){ lastIn = a[i].c; break; }
+  }
+
+  spiritPush("in", v);
+  Audio2.sfx("tap");
+
+  var typing = spiritBubble("out", "· · ·", "out typing");
+  var reply = (lastIn === v) ? "这句你刚说过。我还在，不用重复。" : spiritReply(v);
+  setTimeout(function(){
+    if(typing && typing.parentNode) typing.parentNode.removeChild(typing);
+    spiritPush("out", reply);
+    Audio2.sfx("pop");
+  }, 520 + rand(620));
+}
+function spiritInit(){
+  spiritRenderHistory();
+  var a = chatAll();
+  var midnight = new Date();
+  midnight.setHours(0, 0, 0, 0);
+  var lastAt = a.length ? (a[a.length - 1].at || 0) : 0;
+  if(lastAt < midnight.getTime()) document.getElementById("spiritFab").classList.add("awake");
+}
+
 /* ================= 今日一签 ================= */
 function renderSign(idx, again){
   var s = signList()[idx];
@@ -3404,6 +3708,7 @@ document.addEventListener("keydown", function(e){
     closePanels();
     closeDrawer();
     closeJar();
+    closeSpirit();
   }else if(e.key === "r" || e.key === "R"){
     resetTimer();
     Audio2.sfx("tap");
