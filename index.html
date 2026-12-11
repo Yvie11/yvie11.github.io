@@ -49,11 +49,11 @@ body{
 @media (prefers-reduced-motion: reduce){
   .bg-layer{animation:none;}
 }
-.bg-1{background-image:url("https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NDIqbK0vVor8xQxo8l1cB5qknbb");}
-.bg-2{background-image:url("https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TeFnbXEYYoLr5axz4KecyUrhndc");}
-.bg-3{background-image:url("https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Rk0EbNBWyo7m7LxePy7cy2UHnWf");}
-.bg-4{background-image:url("https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FdFqbUto4oLBCZxsVFxcL3aOnng");}
-.bg-5{background-image:url("https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/AAYUbhxaco9u8jxuYruckZZznQf");}
+.bg-1{background-image:url("bg1.jpg");}
+.bg-2{background-image:url("bg2.jpg");}
+.bg-3{background-image:url("bg3.jpg");}
+.bg-4{background-image:url("bg4.jpg");}
+.bg-5{background-image:url("bg5.jpg");}
 
 .bg-veil{
   position:fixed;inset:0;z-index:-3;pointer-events:none;
@@ -805,6 +805,55 @@ body.last10 .ring-glow{opacity:1;}
   transition:all .2s;
 }
 .cr-btn:hover{background:rgba(196,116,140,.2);}
+
+/* ===== 今天为什么坐在这里 ===== */
+.why-row{display:flex;align-items:center;gap:8px;margin-top:4px;}
+.why-row input{
+  flex:1;min-width:0;border:none;border-bottom:1px solid rgba(74,53,64,.13);
+  background:transparent;font-family:var(--serif);font-size:12px;letter-spacing:.04em;
+  color:#43303a;padding:8px 1px;outline:none;transition:border-color .25s;
+}
+.why-row input:focus{border-bottom-color:rgba(196,116,140,.5);}
+.why-row input::placeholder{color:rgba(74,53,64,.26);}
+.why-saved{
+  font-size:9.5px;letter-spacing:.16em;color:var(--rose-deep);
+  opacity:0;transition:opacity .35s;white-space:nowrap;
+}
+.why-saved.show{opacity:.75;}
+
+.now-line{
+  margin:9px 0 0;min-height:16px;font-family:var(--serif);
+  font-size:11.5px;letter-spacing:.14em;color:rgba(74,53,64,.44);
+  text-align:center;transition:color .3s;
+}
+.now-line.hot{color:rgba(163,86,110,.62);}
+
+/* ===== 纪念册 ===== */
+.badge-panel{width:322px;}
+.badge-sum{
+  display:flex;align-items:center;justify-content:center;gap:9px;
+  margin:-2px 0 13px;font-size:10px;letter-spacing:.12em;color:rgba(74,53,64,.5);
+}
+.badge-sum b{color:var(--rose-deep);font-weight:400;font-size:13.5px;margin-right:2px;font-family:var(--serif);}
+.badge-sum i{width:3px;height:3px;border-radius:50%;background:rgba(74,53,64,.18);}
+.badge-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;}
+.badge{
+  position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;
+  padding:11px 5px 9px;border-radius:13px;background:rgba(255,255,255,.5);
+  border:1px solid rgba(255,255,255,.86);transition:all .25s ease;cursor:default;
+}
+.badge .ico{font-size:15px;line-height:1;color:rgba(74,53,64,.28);transition:color .25s;}
+.badge .nm{font-size:9.5px;letter-spacing:.05em;color:rgba(74,53,64,.4);text-align:center;transition:color .25s;}
+.badge.on{
+  background:linear-gradient(158deg,#fce3ea,#f2bfcd);border-color:transparent;
+  box-shadow:0 10px 18px -13px rgba(196,116,140,.95);
+}
+.badge.on .ico{color:#fff;text-shadow:0 1px 6px rgba(255,255,255,.5);}
+.badge.on .nm{color:rgba(255,255,255,.94);}
+@keyframes badgePop{0%{transform:scale(.85);opacity:.45;}62%{transform:scale(1.07);}100%{transform:scale(1);opacity:1;}}
+.badge.pop{animation:badgePop .72s cubic-bezier(.2,.8,.3,1);}
+@keyframes badgeGlow{0%,100%{box-shadow:0 10px 18px -13px rgba(196,116,140,.95);}50%{box-shadow:0 0 0 6px rgba(242,191,205,.34),0 10px 18px -13px rgba(196,116,140,.95);}}
+.badge.on.fresh{animation:badgePop .72s cubic-bezier(.2,.8,.3,1),badgeGlow 2.4s ease-in-out 3;}
 </style>
 </head>
 <body>
@@ -841,6 +890,10 @@ body.last10 .ring-glow{opacity:1;}
       <button class="ghost-btn" id="nightBtn" type="button" title="夜间柔光：18 点后自动，也可手动切">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.5 14.8A8.6 8.6 0 0 1 9.2 3.5 8.6 8.6 0 1 0 20.5 14.8Z"/></svg>
         <span>夜间</span>
+      </button>
+      <button class="ghost-btn" id="badgeBtn" type="button" title="纪念册 · 走过的证据">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12.4" r="7.4"/><path d="M12 8.1l1.3 2.75 3 .38-2.18 2.05.55 2.98-2.67-1.5-2.67 1.5.55-2.98-2.18-2.05 3-.38Z"/></svg>
+        <span>纪念</span>
       </button>
     </div>
   </div>
@@ -896,6 +949,13 @@ body.last10 .ring-glow{opacity:1;}
         <span class="sw"></span>
         <span>自动接力 · 专注后接小憩</span>
       </button>
+
+      <div class="why-row">
+        <input id="whyInput" type="text" maxlength="42" placeholder="今天坐在这里，是为了……" autocomplete="off">
+        <span class="why-saved" id="whySaved">已记下</span>
+      </div>
+
+      <p class="now-line" id="nowLine">还没开始，先深呼吸一次</p>
 
       <div class="stats">
         <span>今日 <b id="todayCount">0</b> 轮</span>
@@ -1027,6 +1087,20 @@ body.last10 .ring-glow{opacity:1;}
   <div class="lib-body" id="jarBody"></div>
 </aside>
 
+<!-- ===== 纪念册面板 ===== -->
+<div class="panel badge-panel" id="badgePanel">
+  <h4>Milestones</h4>
+  <div class="badge-sum">
+    <span><b id="bPoint">0</b>光点</span>
+    <i></i>
+    <span><b id="bStreak">0</b>天连坐</span>
+    <i></i>
+    <span><b id="bHours">0</b>小时</span>
+  </div>
+  <div class="badge-grid" id="badgeGrid"></div>
+  <p class="panel-tip" id="badgeNext">每一枚都不是奖赏，是你走过的证据。</p>
+</div>
+
 <div class="toast" id="toast">完成啦</div>
 
 <!-- ===== 收束幕布 ===== -->
@@ -1040,11 +1114,11 @@ body.last10 .ring-glow{opacity:1;}
 <script>
 /* ================= 背景与静态数据 ================= */
 var BG_IMAGES = [
-  "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/NDIqbK0vVor8xQxo8l1cB5qknbb",
-  "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TeFnbXEYYoLr5axz4KecyUrhndc",
-  "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Rk0EbNBWyo7m7LxePy7cy2UHnWf",
-  "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FdFqbUto4oLBCZxsVFxcL3aOnng",
-  "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/AAYUbhxaco9u8jxuYruckZZznQf"
+  "bg1.jpg",
+  "bg2.jpg",
+  "bg3.jpg",
+  "bg4.jpg",
+  "bg5.jpg"
 ];
 var BG_CLASSES = ["bg-1","bg-2","bg-3","bg-4","bg-5"];
 
@@ -1140,12 +1214,12 @@ var SCAPES = [
 
 /* 真实录音：存在则优先播放，缺失时自动回退到实时合成 */
 var REAL_SRC = {
-  white: "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/JG61bKZz9ofcNCxz67Gc4nlnn4e",
-  rain:  "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Fzr9bHWA0oLPSsx2X4fcuDT0nGb",
-  waves: "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/GWh0byA9Ko6pplxz47VcjOWSna2",
-  fire:  "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/YmEFbc3o9o2cR9xiawQcCSO1nkg",
-  wind:  "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Pf2QbA3jkowQRPxouB6ciDaQnRH",
-  birds: "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/FzuAbFmTKoDz4nxz3aAcWTHtnMb"
+  white: "stream.mp3",
+  rain:  "rain.ogg",
+  waves: "waves.ogg",
+  fire:  "fire.mp3",
+  wind:  "wind.mp3",
+  birds: "birds.mp3"
 };
 /* 每条录音本身的响度不同，单独校准，保证同一档音量听感接近 */
 var REAL_TRIM = { white: 0.72, rain: 1.15, waves: 1.0, fire: 0.95, wind: 1.2, birds: 0.85 };
@@ -1987,8 +2061,42 @@ var Music = (function(){
   });
   document.getElementById("libBtn").addEventListener("click", function(){ Audio2.sfx("tap"); openDrawer(); });
 
+  // 纪念册
+  document.getElementById("badgeBtn").addEventListener("click", function(e){
+    e.stopPropagation();
+    Audio2.sfx("tap");
+    closePanels("badgePanel");
+    var p = document.getElementById("badgePanel");
+    p.classList.toggle("open");
+    if(p.classList.contains("open")) renderBadges();
+  });
+
+  // 今天为什么坐在这里
+  var whyIn = document.getElementById("whyInput");
+  var whyOld = ls("serein.why", null);
+  if(whyOld && whyOld.date === todayKey()) whyIn.value = whyOld.text || "";
+  var whyTimer = null;
+  function saveWhy(){
+    var v = whyIn.value.trim();
+    var y = ls("serein.why", null);
+    var same = y && y.date === todayKey() && (y.text || "") === v;
+    if(same) return;
+    save("serein.why", v ? { date: todayKey(), text: v } : null);
+    if(v){
+      var tag = document.getElementById("whySaved");
+      tag.classList.add("show");
+      if(saveWhy._t) clearTimeout(saveWhy._t);
+      saveWhy._t = setTimeout(function(){ tag.classList.remove("show"); }, 1700);
+    }
+  }
+  whyIn.addEventListener("input", function(){
+    if(whyTimer) clearTimeout(whyTimer);
+    whyTimer = setTimeout(saveWhy, 500);
+  });
+  whyIn.addEventListener("blur", saveWhy);
+
   document.addEventListener("click", function(e){
-    ["bgPanel","soundPanel"].forEach(function(id){
+    ["bgPanel","soundPanel","badgePanel"].forEach(function(id){
       var p = document.getElementById(id);
       if(p.classList.contains("open") && !p.contains(e.target) && e.target.id !== id + "Btn") p.classList.remove("open");
     });
@@ -2237,6 +2345,19 @@ function renderTime(){
   if(p < 0) p = 0;
   if(p > 1) p = 1;
   document.getElementById("ringFill").style.strokeDashoffset = (-CIRC * p).toFixed(2);
+
+  var nl = document.getElementById("nowLine");
+  if(nl){
+    var spent = Math.max(0, state.total - state.remaining);
+    if(spent <= 0){
+      nl.textContent = "还没开始，先深呼吸一次";
+      nl.classList.remove("hot");
+    }else{
+      nl.textContent = "已经坐了 " + pad(Math.floor(spent / 60)) + ":" + pad(spent % 60) +
+        " · 深呼吸 " + Math.floor(spent / 4) + " 次" + (state.running ? "" : " · 停在这里也没关系");
+      nl.classList.toggle("hot", !!state.running);
+    }
+  }
 }
 
 function finish(){
@@ -2263,6 +2384,12 @@ function finish(){
     save("serein.history", hh);
     renderStats();
     markStarFresh();
+    var fresh = noteSession(mode.min);
+
+    var whyNow = ls("serein.why", null);
+    var whyTxt = (whyNow && whyNow.date === todayKey() && whyNow.text) ? String(whyNow.text) : "";
+    if(whyTxt.length > 18) whyTxt = whyTxt.slice(0, 18) + "…";
+
     var lines = [
       "这一轮，你陪自己坐了 " + mode.min + " 分钟",
       mode.min + " 分钟，安静地长出来一点",
@@ -2270,10 +2397,18 @@ function finish(){
       "今天的 " + mode.min + " 分钟，是你给自己的"
     ];
     showCurtain(
-      lines[rand(lines.length)],
+      whyTxt ? "为了「" + whyTxt + "」，你坐了 " + mode.min + " 分钟" : lines[rand(lines.length)],
       "今天第 " + st.sessions + " 轮 · 共 " + st.minutes + " 分钟 · 累计 " + st.total + " 分钟"
     );
     nextAffirmation(false);
+
+    if(fresh.length){
+      setTimeout(function(){
+        Audio2.sfx("chime");
+        spawnHearts(6);
+        showToast("点亮 · " + fresh.map(function(b){ return b.nm; }).join(" · ") + " ✦");
+      }, 1500);
+    }
   }else{
     showToast("休息结束 · 慢慢回来，继续刚刚的节奏 ✿");
   }
@@ -2305,6 +2440,144 @@ function renderStats(){
   document.getElementById("todayMin").textContent = st.minutes;
   document.getElementById("totalMin").textContent = st.total || 0;
   renderStars();
+}
+
+/* ================= 纪念册 · 光点与徽章 ================= */
+function winState(){
+  var w = ls("serein.win", null);
+  if(!w || typeof w !== "object" || Array.isArray(w)) w = {};
+  if(typeof w.sessions !== "number") w.sessions = 0;
+  if(typeof w.minutes !== "number") w.minutes = 0;
+  if(typeof w.points !== "number") w.points = 0;
+  if(typeof w.streak !== "number") w.streak = 0;
+  if(typeof w.lastMin !== "number") w.lastMin = 0;
+  if(typeof w.nightDone !== "number") w.nightDone = 0;
+  if(!w.lastDay) w.lastDay = "";
+  return w;
+}
+
+function dayShift(n){
+  var d = new Date();
+  d.setDate(d.getDate() + n);
+  return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
+}
+
+var BADGES = [
+  { id:"first", ico:"✦", nm:"第一颗星", note:"完成第一轮专注" },
+  { id:"three", ico:"☾", nm:"连着三天", note:"连续三天坐下来" },
+  { id:"hour",  ico:"◷", nm:"满一小时", note:"累计专注满 60 分钟" },
+  { id:"ten",   ico:"✿", nm:"十次归位", note:"一共完成 10 轮" },
+  { id:"deep",  ico:"◐", nm:"沉下去",   note:"单轮专注满 45 分钟" },
+  { id:"late",  ico:"♭", nm:"深夜客厅", note:"开着夜间柔光坐完一轮" },
+  { id:"wish",  ico:"✧", nm:"许愿三枚", note:"往心愿罐里送出三句" },
+  { id:"week",  ico:"▦", nm:"七天痕迹", note:"最近的日子里点亮七天" }
+];
+
+function badgeGot(){
+  var g = ls("serein.badges", null);
+  return (g && typeof g === "object" && !Array.isArray(g)) ? g : {};
+}
+
+function litDays(){
+  var h = ls("serein.history", {});
+  var n = 0;
+  Object.keys(h || {}).forEach(function(k){ if((h[k] || 0) > 0) n += 1; });
+  return n;
+}
+
+function badgePass(id, w, min){
+  w = w || winState();
+  switch(id){
+    case "first": return w.sessions >= 1;
+    case "three": return w.streak >= 3;
+    case "hour":  return w.minutes >= 60;
+    case "ten":   return w.sessions >= 10;
+    case "deep":  return (min || w.lastMin) >= 45;
+    case "late":  return w.nightDone >= 1;
+    case "wish":  return jarAll().length >= 3;
+    case "week":  return litDays() >= 7;
+  }
+  return false;
+}
+
+/* 记下一轮，并把满足条件的徽章点亮 */
+function noteSession(min){
+  var w = winState();
+  var t = todayKey();
+  if(w.lastDay !== t){
+    w.streak = (w.lastDay === dayShift(-1)) ? (w.streak + 1) : 1;
+    w.lastDay = t;
+  }
+  w.sessions += 1;
+  w.minutes += min;
+  w.points += 1;
+  w.lastMin = min;
+  if(nightPhase() !== 0) w.nightDone += 1;
+  save("serein.win", w);
+
+  var got = badgeGot();
+  var fresh = [];
+  BADGES.forEach(function(b){
+    if(!got[b.id] && badgePass(b.id, w, w.lastMin)){
+      got[b.id] = Date.now();
+      fresh.push(b);
+    }
+  });
+  if(fresh.length) save("serein.badges", got);
+  renderBadges(fresh);
+  return fresh;
+}
+
+function renderBadges(freshList){
+  var box = document.getElementById("badgeGrid");
+  if(!box) return;
+  var got = badgeGot();
+  var w = winState();
+  var freshIds = (freshList || []).map(function(b){ return b.id; });
+  box.innerHTML = "";
+  BADGES.forEach(function(b){
+    var on = !!got[b.id];
+    var el = document.createElement("div");
+    el.className = "badge" + (on ? " on" : "") + (freshIds.indexOf(b.id) >= 0 ? " fresh" : "");
+    el.title = (on ? "已点亮 · " : "还没点亮 · ") + b.note;
+    var ico = document.createElement("span");
+    ico.className = "ico";
+    ico.textContent = b.ico;
+    var nm = document.createElement("span");
+    nm.className = "nm";
+    nm.textContent = b.nm;
+    el.appendChild(ico);
+    el.appendChild(nm);
+    box.appendChild(el);
+  });
+
+  if(document.getElementById("bPoint")) document.getElementById("bPoint").textContent = w.points;
+  if(document.getElementById("bStreak")) document.getElementById("bStreak").textContent =
+    (w.lastDay === todayKey() || w.lastDay === dayShift(-1)) ? w.streak : 0;
+  if(document.getElementById("bHours")) document.getElementById("bHours").textContent = (w.minutes / 60).toFixed(1);
+
+  var next = null;
+  for(var i = 0; i < BADGES.length; i++){
+    if(!got[BADGES[i].id]){ next = BADGES[i]; break; }
+  }
+  var tip = document.getElementById("badgeNext");
+  if(tip){
+    if(!next){
+      tip.textContent = "全部点亮了 · 你比自己以为的坐得更久";
+    }else if(next.id === "hour"){
+      tip.textContent = "下一枚 · " + next.nm + "（还差 " + Math.max(0, 60 - w.minutes) + " 分钟）";
+    }else if(next.id === "deep"){
+      tip.textContent = "下一枚 · " + next.nm + "（选一次 45 分钟以上的专注）";
+    }else if(next.id === "week"){
+      tip.textContent = "下一枚 · " + next.nm + "（再点亮 " + Math.max(0, 7 - litDays()) + " 天）";
+    }else if(next.id === "wish"){
+      tip.textContent = "下一枚 · " + next.nm + "（再送 " + Math.max(0, 3 - jarAll().length) + " 句心愿）";
+    }else if(next.id === "three"){
+      tip.textContent = "下一枚 · " + next.nm + "（现在连坐 " + w.streak + " 天）";
+    }else{
+      tip.textContent = "下一枚 · " + next.nm + "（" + next.note + "）";
+    }
+  }
 }
 
 /* 最近十四天：专注过的日子会亮起，越久越亮 */
@@ -2343,8 +2616,9 @@ function buildStatsDate(){
   var st = ls("serein.stats", null);
   if(!st || st.date !== todayKey()){
     save("serein.stats", { date: todayKey(), sessions: 0, minutes: 0, total: st ? (st.total || 0) : 0 });
-    renderStats();
   }
+  renderStats();
+  renderBadges();
 }
 
 function showToast(msg){
@@ -2829,7 +3103,7 @@ function buildScapes(){
 buildScapes();
 
 function closePanels(except){
-  ["bgPanel","soundPanel"].forEach(function(id){
+  ["bgPanel","soundPanel","badgePanel"].forEach(function(id){
     if(id !== except) document.getElementById(id).classList.remove("open");
   });
 }
